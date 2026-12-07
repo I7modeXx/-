@@ -1,0 +1,4 @@
+# ملفات محلية لا تُرفع إلى المستودع
+.dev.vars
+.wrangler/
+node_modules/

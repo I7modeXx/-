@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>الموظفون | حصين</title>
+  <link rel="stylesheet" href="assets/css/base.css">
+  <link rel="stylesheet" href="assets/css/employees.css">
+</head>
+<body data-page="employees" data-perm="employees.view">
+
+  <!-- شريط التنقل العائم بالأيقونات (يُبنى حسب صلاحيات المستخدم) -->
+  <nav class="dock" id="dock" aria-label="التنقل الرئيسي"></nav>
+
+  <div class="app-main">
+    <!-- الشريط العلوي -->
+    <header class="topbar">
+      <!-- شعار النظام -->
+      <a class="brand-mini" id="brandLink" href="dashboard.html" aria-label="الصفحة الرئيسية"></a>
+      <div class="topbar-title">
+        <h1>إدارة الموظفين</h1>
+        <p>حسابات الموظفين وأقسامهم وصلاحياتهم في النظام</p>
+      </div>
+      <div class="topbar-user" id="topbarUser"></div>
+    </header>
+
+    <main class="page-content">
+
+      <!-- إحصائيات الحسابات -->
+      <section class="stat-grid">
+        <div class="stat tone-slate">
+          <span class="stat-icon" data-icon="users" data-size="22"></span>
+          <div class="stat-body">
+            <div class="stat-label">إجمالي الحسابات</div>
+            <div class="stat-value" id="sTotal">—</div>
+          </div>
+        </div>
+        <div class="stat tone-green">
+          <span class="stat-icon" data-icon="check" data-size="22"></span>
+          <div class="stat-body">
+            <div class="stat-label">حسابات نشطة</div>
+            <div class="stat-value" id="sActive">—</div>
+          </div>
+        </div>
+        <div class="stat tone-slate">
+          <span class="stat-icon" data-icon="power" data-size="22"></span>
+          <div class="stat-body">
+            <div class="stat-label">حسابات معطلة</div>
+            <div class="stat-value" id="sInactive">—</div>
+          </div>
+        </div>
+        <div class="stat tone-amber">
+          <span class="stat-icon" data-icon="shield" data-size="22"></span>
+          <div class="stat-body">
+            <div class="stat-label">مسؤولو الأمن والمدراء</div>
+            <div class="stat-value" id="sAdmins">—</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- جدول الموظفين -->
+      <section class="panel section-gap">
+        <!-- عنوان القسم -->
+        <div class="panel-head">
+          <span class="panel-icon" data-icon="users" data-size="20"></span>
+          <div>
+            <h2>حسابات الموظفين</h2>
+            <p>إدارة الحسابات والصلاحيات وكلمات المرور</p>
+          </div>
+        </div>
+        <div class="toolbar">
+          <input type="search" class="search" id="searchInput"
+                 placeholder="ابحث بالاسم أو اسم المستخدم أو البريد...">
+          <select id="deptFilter" aria-label="تصفية حسب القسم"></select>
+          <div id="roleFilter" aria-label="تصفية حسب الدور"></div>
+          <div id="activeFilter" aria-label="تصفية حسب الحالة"></div>
+          <span class="spacer"></span>
+          <button type="button" class="btn btn-primary hidden" id="addBtn"
+                  data-icon="plus">إضافة موظف</button>
+        </div>
+
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>الموظف</th>
+                <th>القسم والمسمى</th>
+                <th>الدور</th>
+                <th>الحالة</th>
+                <th>الامتثال</th>
+                <th>آخر دخول</th>
+                <th>الإجراءات</th>
+              </tr>
+            </thead>
+            <tbody id="userRows">
+              <tr><td colspan="7" class="loading">جارٍ تحميل الموظفين...</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- نافذة إضافة / تعديل موظف -->
+  <dialog class="modal wide" id="userModal">
+    <form id="userForm" novalidate>
+      <div class="modal-head">
+        <h3 id="userModalTitle">إضافة موظف جديد</h3>
+        <button type="button" class="icon-btn" data-close data-icon="close"
+                aria-label="إغلاق"></button>
+      </div>
+      <div class="modal-body">
+        <div class="form-error hidden"></div>
+        <div class="form-grid">
+          <div class="field">
+            <label for="uName">الاسم الكامل</label>
+            <input type="text" id="uName" maxlength="80">
+          </div>
+          <div class="field">
+            <label for="uUsername">اسم المستخدم</label>
+            <input type="text" id="uUsername" maxlength="40" dir="ltr"
+                   placeholder="ahmed.ali">
+            <div class="hint">أحرف إنجليزية وأرقام ونقطة فقط، ولا يمكن تغييره لاحقاً</div>
+          </div>
+          <div class="field">
+            <label for="uEmail">البريد الإلكتروني</label>
+            <input type="email" id="uEmail" maxlength="120" dir="ltr">
+          </div>
+          <div class="field">
+            <label for="uJob">المسمى الوظيفي</label>
+            <input type="text" id="uJob" maxlength="80">
+          </div>
+          <div class="field">
+            <label for="uDept">القسم</label>
+            <select id="uDept"></select>
+          </div>
+          <div class="field" id="roleField">
+            <label for="uRole">الدور</label>
+            <select id="uRole"></select>
+          </div>
+        </div>
+
+        <!-- واجهة اختيار الصلاحيات -->
+        <div id="permBox">
+          <h4 class="sub-title">الصلاحيات</h4>
+          <p class="muted perm-note" id="permNote"></p>
+          <div class="perm-grid" id="permGrid"></div>
+        </div>
+      </div>
+      <div class="modal-foot">
+        <button type="submit" class="btn btn-primary" id="userSave">حفظ</button>
+        <button type="button" class="btn btn-secondary" data-close>إلغاء</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- نافذة عرض كلمة المرور المؤقتة -->
+  <dialog class="modal" id="passModal">
+    <div class="modal-head">
+      <h3>كلمة المرور المؤقتة</h3>
+    </div>
+    <div class="modal-body">
+      <p>سلّم البيانات التالية للموظف. لن تظهر كلمة المرور مرة أخرى،
+        وسيُطلب منه تغييرها عند أول دخول.</p>
+      <dl class="detail-list pass-box">
+        <dt>اسم المستخدم</dt><dd><code id="passUser"></code></dd>
+        <dt>كلمة المرور</dt><dd><code id="passValue"></code></dd>
+      </dl>
+    </div>
+    <div class="modal-foot">
+      <button type="button" class="btn btn-secondary" id="copyPass">نسخ</button>
+      <button type="button" class="btn btn-primary" data-close>تم الحفظ</button>
+    </div>
+  </dialog>
+
+  <!-- نافذة نشاط الموظف -->
+  <dialog class="modal wide" id="activityModal">
+    <div class="modal-head">
+      <h3 id="activityTitle">نشاط الموظف</h3>
+      <button type="button" class="icon-btn" data-close data-icon="close"
+              aria-label="إغلاق"></button>
+    </div>
+    <div class="modal-body" id="activityBody"></div>
+    <div class="modal-foot">
+      <button type="button" class="btn btn-secondary" data-close>إغلاق</button>
+    </div>
+  </dialog>
+
+  <script src="assets/js/common.js"></script>
+  <script src="assets/js/employees.js"></script>
+</body>
+</html>

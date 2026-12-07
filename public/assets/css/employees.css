@@ -1,0 +1,117 @@
+/* =====================================================
+   صفحة الموظفين
+   ===================================================== */
+
+/* صورة رمزية بجانب الاسم */
+.person {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.person .avatar {
+  width: 34px;
+  height: 34px;
+  font-size: 14px;
+}
+
+.person.inactive .avatar {
+  background: #ebe8e1;
+  color: var(--text-muted);
+}
+
+.ltr {
+  direction: ltr;
+  display: inline-block;
+}
+
+/* ---------- واجهة الصلاحيات ---------- */
+.perm-note {
+  font-size: 13px;
+  margin-bottom: 10px;
+}
+
+.perm-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.perm-group {
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 10px 12px;
+}
+
+.perm-group h5 {
+  margin: 0 0 6px;
+  font-size: 13px;
+  color: var(--primary);
+}
+
+.perm-group label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13.5px;
+  padding: 3px 0;
+  cursor: pointer;
+}
+
+.perm-grid.locked label {
+  cursor: not-allowed;
+  color: var(--text-muted);
+}
+
+/* ---------- كلمة المرور المؤقتة ---------- */
+.pass-box {
+  margin-top: 14px;
+  background: var(--sage-soft);
+  border-radius: var(--radius);
+  padding: 12px 14px;
+}
+
+.pass-box code {
+  font-family: Consolas, "Courier New", monospace;
+  font-size: 15px;
+  direction: ltr;
+  display: inline-block;
+}
+
+/* قائمة النشاط داخل النافذة */
+.activity-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.activity-list li {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 8px 0;
+  border-bottom: 1px solid var(--border);
+  font-size: 13.5px;
+}
+
+.activity-list li span:last-child {
+  color: var(--text-muted);
+  white-space: nowrap;
+}
+
+@media (max-width: 800px) {
+  .perm-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (max-width: 520px) {
+  .perm-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .activity-list li {
+    flex-direction: column;
+    gap: 2px;
+  }
+}

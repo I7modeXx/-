@@ -1,0 +1,19 @@
+# =====================================================
+# إعدادات Cloudflare Pages لنظام حصين
+# =====================================================
+
+# اسم المشروع في Cloudflare Pages
+name = "hasin-security"
+
+# مجلد ملفات الواجهة (HTML / CSS / JS)
+pages_build_output_dir = "./public"
+
+compatibility_date = "2024-09-23"
+
+# ربط قاعدة بيانات D1 باسم DB
+# استبدل database_id بالمعرف الذي يظهر بعد إنشاء قاعدة البيانات
+[[d1_databases]]
+binding = "DB"
+database_name = "hasin-db"
+database_id = "ضع-معرف-قاعدة-البيانات-هنا"
+migrations_dir = "migrations"

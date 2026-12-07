@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>الحوادث الأمنية | حصين</title>
+  <link rel="stylesheet" href="assets/css/base.css">
+  <link rel="stylesheet" href="assets/css/incidents.css">
+</head>
+<body data-page="incidents" data-perm="incidents.view incidents.create">
+
+  <!-- شريط التنقل العائم بالأيقونات (يُبنى حسب صلاحيات المستخدم) -->
+  <nav class="dock" id="dock" aria-label="التنقل الرئيسي"></nav>
+
+  <div class="app-main">
+    <!-- الشريط العلوي -->
+    <header class="topbar">
+      <!-- شعار النظام -->
+      <a class="brand-mini" id="brandLink" href="dashboard.html" aria-label="الصفحة الرئيسية"></a>
+      <div class="topbar-title">
+        <h1>الحوادث الأمنية</h1>
+        <p>الإبلاغ عن الحوادث ومتابعة التحقيق فيها حتى الحل</p>
+      </div>
+      <div class="topbar-user" id="topbarUser"></div>
+    </header>
+
+    <main class="page-content">
+
+      <!-- إحصائيات الحوادث -->
+      <section class="stat-grid">
+        <div class="stat tone-slate">
+          <span class="stat-icon" data-icon="bell" data-size="22"></span>
+          <div class="stat-body">
+            <div class="stat-label">حوادث جديدة</div>
+            <div class="stat-value" id="sNew">—</div>
+          </div>
+        </div>
+        <div class="stat tone-amber">
+          <span class="stat-icon" data-icon="audit" data-size="22"></span>
+          <div class="stat-body">
+            <div class="stat-label">قيد المعالجة</div>
+            <div class="stat-value" id="sProgress">—</div>
+          </div>
+        </div>
+        <div class="stat tone-green">
+          <span class="stat-icon" data-icon="check" data-size="22"></span>
+          <div class="stat-body">
+            <div class="stat-label">تم حلها</div>
+            <div class="stat-value" id="sResolved">—</div>
+          </div>
+        </div>
+        <div class="stat tone-red">
+          <span class="stat-icon" data-icon="incident" data-size="22"></span>
+          <div class="stat-body">
+            <div class="stat-label">حرجة أو مرتفعة مفتوحة</div>
+            <div class="stat-value" id="sCritical">—</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- جدول الحوادث -->
+      <section class="panel section-gap">
+        <!-- عنوان القسم -->
+        <div class="panel-head">
+          <span class="panel-icon" data-icon="incident" data-size="20"></span>
+          <div>
+            <h2>سجل الحوادث</h2>
+            <p>اضغط «عرض» لمتابعة الحادثة وإضافة الملاحظات</p>
+          </div>
+        </div>
+        <div class="scope-note hidden" id="scopeNote">
+          تعرض هذه القائمة الحوادث التي أبلغت عنها فقط.
+        </div>
+        <div class="toolbar">
+          <input type="search" class="search" id="searchInput"
+                 placeholder="ابحث بعنوان الحادثة...">
+          <div id="severityFilter" aria-label="تصفية حسب الخطورة"></div>
+          <div id="statusFilter" aria-label="تصفية حسب الحالة"></div>
+          <span class="spacer"></span>
+          <button type="button" class="btn btn-primary hidden" id="reportBtn"
+                  data-icon="plus">الإبلاغ عن حادثة</button>
+        </div>
+
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>الحادثة</th>
+                <th>الخطورة</th>
+                <th>الحالة</th>
+                <th>المبلِّغ</th>
+                <th>المسؤول</th>
+                <th>تاريخ الإبلاغ</th>
+                <th>الإجراءات</th>
+              </tr>
+            </thead>
+            <tbody id="incidentRows">
+              <tr><td colspan="7" class="loading">جارٍ تحميل الحوادث...</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- نافذة الإبلاغ عن حادثة -->
+  <dialog class="modal" id="reportModal">
+    <form id="reportForm" novalidate>
+      <div class="modal-head">
+        <h3>الإبلاغ عن حادثة أمنية</h3>
+        <button type="button" class="icon-btn" data-close data-icon="close"
+                aria-label="إغلاق"></button>
+      </div>
+      <div class="modal-body">
+        <div class="form-error hidden"></div>
+        <div class="field">
+          <label for="rTitle">عنوان الحادثة</label>
+          <input type="text" id="rTitle" maxlength="150"
+                 placeholder="مثال: رسالة بريد مشبوهة تطلب بيانات الدخول">
+        </div>
+        <div class="field">
+          <label for="rSeverity">مستوى الخطورة</label>
+          <select id="rSeverity"></select>
+        </div>
+        <div class="field">
+          <label for="rDescription">وصف الحادثة</label>
+          <textarea id="rDescription" rows="5" maxlength="3000"
+                    placeholder="اذكر ما حدث ومتى وأين، وأي تفاصيل قد تساعد في التحقيق"></textarea>
+        </div>
+      </div>
+      <div class="modal-foot">
+        <button type="submit" class="btn btn-primary" id="reportSave">إرسال البلاغ</button>
+        <button type="button" class="btn btn-secondary" data-close>إلغاء</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- نافذة تفاصيل الحادثة -->
+  <dialog class="modal wide" id="viewModal">
+    <div class="modal-head">
+      <h3 id="viewTitle">تفاصيل الحادثة</h3>
+      <button type="button" class="icon-btn" data-close data-icon="close"
+              aria-label="إغلاق"></button>
+    </div>
+    <div class="modal-body">
+      <div id="viewDetails"></div>
+
+      <!-- إدارة الحادثة: الحالة والإسناد -->
+      <form class="manage-box hidden" id="manageForm" novalidate>
+        <h4 class="sub-title">إدارة الحادثة</h4>
+        <div class="form-grid">
+          <div class="field">
+            <label for="mStatus">الحالة</label>
+            <select id="mStatus"></select>
+          </div>
+          <div class="field">
+            <label for="mAssignee">الموظف المسؤول</label>
+            <select id="mAssignee"></select>
+          </div>
+        </div>
+        <button type="submit" class="btn btn-primary btn-sm" id="manageSave">
+          حفظ التغييرات</button>
+      </form>
+
+      <!-- ملاحظات التحقيق -->
+      <h4 class="sub-title">ملاحظات التحقيق</h4>
+      <ul class="notes" id="notesList"></ul>
+
+      <form class="note-form hidden" id="noteForm" novalidate>
+        <textarea id="noteText" rows="2" maxlength="1000"
+                  placeholder="أضف ملاحظة حول خطوات التحقيق أو المعالجة..."></textarea>
+        <button type="submit" class="btn btn-secondary btn-sm" id="noteSave">
+          إضافة ملاحظة</button>
+      </form>
+    </div>
+    <div class="modal-foot">
+      <button type="button" class="btn btn-secondary" data-close>إغلاق</button>
+    </div>
+  </dialog>
+
+  <script src="assets/js/common.js"></script>
+  <script src="assets/js/incidents.js"></script>
+</body>
+</html>

@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>التقارير | حصين</title>
+  <link rel="stylesheet" href="assets/css/base.css">
+  <link rel="stylesheet" href="assets/css/reports.css">
+</head>
+<body data-page="reports" data-perm="reports.view">
+
+  <!-- شريط التنقل العائم بالأيقونات (يُبنى حسب صلاحيات المستخدم) -->
+  <nav class="dock" id="dock" aria-label="التنقل الرئيسي"></nav>
+
+  <div class="app-main">
+    <!-- الشريط العلوي -->
+    <header class="topbar">
+      <!-- شعار النظام -->
+      <a class="brand-mini" id="brandLink" href="dashboard.html" aria-label="الصفحة الرئيسية"></a>
+      <div class="topbar-title">
+        <h1>التقارير والإحصائيات</h1>
+        <p>تقارير الامتثال والسياسات والحوادث مع إمكانية الطباعة والتصدير</p>
+      </div>
+      <div class="topbar-user" id="topbarUser"></div>
+    </header>
+
+    <main class="page-content">
+
+      <!-- عوامل تصفية التقرير -->
+      <form class="panel filters no-print" id="filterForm" novalidate>
+        <div class="field">
+          <label for="fFrom">من تاريخ</label>
+          <input type="date" id="fFrom">
+        </div>
+        <div class="field">
+          <label for="fTo">إلى تاريخ</label>
+          <input type="date" id="fTo">
+        </div>
+        <div class="field">
+          <label for="fCompliance">حالة الامتثال</label>
+          <select id="fCompliance"></select>
+        </div>
+        <div class="field">
+          <label for="fIncident">حالة الحادثة</label>
+          <select id="fIncident"></select>
+        </div>
+        <div class="filter-actions">
+          <button type="submit" class="btn btn-primary">تطبيق</button>
+          <button type="button" class="btn btn-secondary" id="resetBtn">مسح</button>
+          <button type="button" class="btn btn-secondary" id="printBtn"
+                  data-icon="print">طباعة</button>
+        </div>
+      </form>
+
+      <!-- رأس التقرير المطبوع -->
+      <div class="print-head">
+        <h2>حصين - تقرير الأمن والامتثال</h2>
+        <p id="printMeta"></p>
+      </div>
+
+      <!-- ملخص الامتثال -->
+      <section class="stat-grid section-gap">
+        <div class="stat tone-slate">
+          <span class="stat-icon" data-icon="list" data-size="22"></span>
+          <div class="stat-body">
+            <div class="stat-label">سجلات الامتثال</div>
+            <div class="stat-value" id="sTotal">—</div>
+          </div>
+        </div>
+        <div class="stat tone-green">
+          <span class="stat-icon" data-icon="percent" data-size="22"></span>
+          <div class="stat-body">
+            <div class="stat-label">نسبة الالتزام</div>
+            <div class="stat-value" id="sPercent">—</div>
+            <div class="stat-note" id="sCompliant"></div>
+          </div>
+        </div>
+        <div class="stat tone-red">
+          <span class="stat-icon" data-icon="incident" data-size="22"></span>
+          <div class="stat-body">
+            <div class="stat-label">غير ملتزم</div>
+            <div class="stat-value" id="sNon">—</div>
+          </div>
+        </div>
+        <div class="stat tone-amber">
+          <span class="stat-icon" data-icon="audit" data-size="22"></span>
+          <div class="stat-body">
+            <div class="stat-label">قيد المراجعة / بانتظار الإقرار</div>
+            <div class="stat-value" id="sReview">—</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- تقرير امتثال الموظفين -->
+      <section class="panel section-gap">
+        <div class="panel-head">
+          <span class="panel-icon" data-icon="users" data-size="20"></span>
+          <div>
+            <h2>تقرير امتثال الموظفين</h2>
+            <p>عدد السياسات المسندة لكل موظف وحالتها</p>
+          </div>
+          <button type="button" class="btn btn-secondary btn-sm export-btn hidden"
+                  data-export="employees" data-icon="download">تصدير CSV</button>
+        </div>
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>الموظف</th>
+                <th>القسم</th>
+                <th>السياسات</th>
+                <th>ملتزم</th>
+                <th>غير ملتزم</th>
+                <th>قيد المراجعة</th>
+                <th>بانتظار الإقرار</th>
+                <th>نسبة الامتثال</th>
+              </tr>
+            </thead>
+            <tbody id="employeeRows"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- تقرير حالة السياسات -->
+      <section class="panel section-gap">
+        <div class="panel-head">
+          <span class="panel-icon" data-icon="policy" data-size="20"></span>
+          <div>
+            <h2>تقرير حالة السياسات</h2>
+            <p id="policySummary"></p>
+          </div>
+          <button type="button" class="btn btn-secondary btn-sm export-btn hidden"
+                  data-export="policies" data-icon="download">تصدير CSV</button>
+        </div>
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>السياسة</th>
+                <th>التصنيف</th>
+                <th>الحالة</th>
+                <th>الإصدار</th>
+                <th>موعد المراجعة</th>
+                <th>نسبة الامتثال</th>
+              </tr>
+            </thead>
+            <tbody id="policyRows"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- تقرير الحوادث الأمنية -->
+      <section class="panel section-gap">
+        <div class="panel-head">
+          <span class="panel-icon" data-icon="incident" data-size="20"></span>
+          <div>
+            <h2>تقرير الحوادث الأمنية</h2>
+            <p id="incidentSummary"></p>
+          </div>
+          <button type="button" class="btn btn-secondary btn-sm export-btn hidden"
+                  data-export="incidents" data-icon="download">تصدير CSV</button>
+        </div>
+        <div class="severity-strip" id="severityStrip"></div>
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>الحادثة</th>
+                <th>الخطورة</th>
+                <th>الحالة</th>
+                <th>المبلِّغ</th>
+                <th>المسؤول</th>
+                <th>تاريخ الإبلاغ</th>
+                <th>تاريخ الحل</th>
+              </tr>
+            </thead>
+            <tbody id="incidentRows"></tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="assets/js/common.js"></script>
+  <script src="assets/js/reports.js"></script>
+</body>
+</html>

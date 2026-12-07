@@ -1,0 +1,150 @@
+/* =====================================================
+   صفحة السياسات الأمنية
+   ===================================================== */
+
+/* أزرار التصفية السريعة حسب الحالة */
+.status-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+
+.status-tab {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 38px;
+  padding: 0 16px;
+  border: 1px solid var(--border-strong);
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--text-muted);
+  font: inherit;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+/* عدد السياسات داخل الزر */
+.status-tab b {
+  background: var(--surface-alt);
+  border-radius: 999px;
+  padding: 0 8px;
+  font-size: 12.5px;
+  color: var(--text);
+}
+
+.status-tab:hover {
+  border-color: var(--sage);
+  color: var(--text);
+}
+
+.status-tab.active {
+  border-color: var(--primary);
+  color: #ffffff;
+  background: var(--primary);
+}
+
+.status-tab.active b {
+  background: rgba(255, 255, 255, 0.2);
+  color: #ffffff;
+}
+
+/* تاريخ مراجعة متأخر */
+.overdue {
+  color: var(--danger);
+  font-weight: 600;
+}
+
+.overdue-note {
+  display: block;
+  font-size: 12px;
+}
+
+/* ---------- تفاصيل السياسة ---------- */
+.policy-text {
+  background: var(--surface-alt);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 14px 16px;
+  font-size: 14.5px;
+  line-height: 1.9;
+  white-space: pre-line;
+}
+
+.mini-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13.5px;
+}
+
+.mini-table th,
+.mini-table td {
+  text-align: right;
+  padding: 8px 10px;
+  border-bottom: 1px solid var(--border);
+}
+
+.mini-table th {
+  color: var(--text-muted);
+  font-weight: 600;
+  background: var(--surface-alt);
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.chip {
+  background: var(--sage-soft);
+  color: var(--primary);
+  border-radius: 4px;
+  padding: 3px 10px;
+  font-size: 13px;
+}
+
+/* ---------- نافذة الإسناد ---------- */
+.assign-policy {
+  margin-bottom: 14px;
+  font-weight: 600;
+  color: var(--text);
+}
+
+.radio-row {
+  display: flex;
+  gap: 20px;
+}
+
+.radio-row label,
+.check-list label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 400;
+  margin: 0;
+  cursor: pointer;
+}
+
+.check-list {
+  max-height: 240px;
+  overflow-y: auto;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 6px 12px;
+}
+
+.check-list label {
+  padding: 6px 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.check-list label:last-child {
+  border-bottom: 0;
+}
+
+.check-list small {
+  color: var(--text-muted);
+  margin-right: auto;
+}

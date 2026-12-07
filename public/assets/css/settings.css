@@ -1,0 +1,89 @@
+/* =====================================================
+   صفحة إعدادات الحساب (تغيير كلمة المرور)
+   ===================================================== */
+
+.settings-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 520px) minmax(0, 340px);
+  gap: 20px;
+  align-items: start;
+}
+
+/* تنبيه الدخول الأول */
+.first-login {
+  grid-column: 1 / -1;
+  background: var(--warning-soft);
+  color: var(--warning);
+  border: 1px solid #e6dbb8;
+  border-radius: var(--radius);
+  padding: 12px 16px;
+  font-size: 14px;
+}
+
+.first-login strong {
+  display: block;
+  color: var(--text);
+}
+
+.show-pass {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13.5px;
+  cursor: pointer;
+}
+
+/* قائمة متطلبات كلمة المرور */
+.rules {
+  list-style: none;
+  margin: 16px 0 0;
+  padding: 12px 14px;
+  background: var(--surface-alt);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  font-size: 13.5px;
+}
+
+.rules li {
+  position: relative;
+  padding: 3px 22px 3px 0;
+  color: var(--text-muted);
+}
+
+.rules li::before {
+  content: "";
+  position: absolute;
+  right: 0;
+  top: 9px;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  border: 2px solid var(--border-strong);
+}
+
+.rules li.ok {
+  color: var(--primary);
+}
+
+.rules li.ok::before {
+  background: var(--primary);
+  border-color: var(--primary);
+}
+
+/* النصائح */
+.tips ul {
+  margin: 0;
+  padding-right: 34px;
+  font-size: 14px;
+  color: var(--text-muted);
+}
+
+.tips li {
+  margin-bottom: 8px;
+}
+
+@media (max-width: 900px) {
+  .settings-layout {
+    grid-template-columns: 1fr;
+  }
+}

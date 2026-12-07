@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>لوحة التحكم | حصين</title>
+  <link rel="stylesheet" href="assets/css/base.css">
+  <link rel="stylesheet" href="assets/css/dashboard.css">
+</head>
+<body data-page="dashboard" data-perm="dashboard.view">
+
+  <!-- شريط التنقل العائم بالأيقونات (يُبنى حسب صلاحيات المستخدم) -->
+  <nav class="dock" id="dock" aria-label="التنقل الرئيسي"></nav>
+
+  <div class="app-main">
+    <!-- الشريط العلوي -->
+    <header class="topbar">
+      <!-- شعار النظام -->
+      <a class="brand-mini" id="brandLink" href="dashboard.html" aria-label="الصفحة الرئيسية"></a>
+      <div class="topbar-title">
+        <h1>لوحة التحكم</h1>
+        <p>نظرة عامة على حالة الأمن والامتثال في المنظمة</p>
+      </div>
+      <div class="topbar-user" id="topbarUser"></div>
+    </header>
+
+    <!-- محتوى الصفحة الرئيسية -->
+    <main class="page-content">
+
+      <!-- اختصارات سريعة للمهام الشائعة (تظهر حسب صلاحيات المستخدم) -->
+      <section class="quick-section">
+        <h2 class="quick-title">ماذا تريد أن تفعل؟</h2>
+        <div class="quick-grid" id="quickActions"></div>
+      </section>
+
+      <!-- قسم الإحصائيات -->
+      <section class="stat-grid section-gap">
+        <div class="stat tone-slate">
+          <span class="stat-icon" data-icon="users" data-size="22"></span>
+          <div class="stat-body">
+            <div class="stat-label">إجمالي الموظفين النشطين</div>
+            <div class="stat-value" id="sEmployees">—</div>
+          </div>
+        </div>
+        <div class="stat tone-slate">
+          <span class="stat-icon" data-icon="policy" data-size="22"></span>
+          <div class="stat-body">
+            <div class="stat-label">إجمالي السياسات الأمنية</div>
+            <div class="stat-value" id="sPolicies">—</div>
+          </div>
+        </div>
+        <div class="stat tone-green">
+          <span class="stat-icon" data-icon="check" data-size="22"></span>
+          <div class="stat-body">
+            <div class="stat-label">السياسات الفعالة</div>
+            <div class="stat-value" id="sActive">—</div>
+          </div>
+        </div>
+        <div class="stat tone-amber">
+          <span class="stat-icon" data-icon="audit" data-size="22"></span>
+          <div class="stat-body">
+            <div class="stat-label">سياسات بانتظار المراجعة</div>
+            <div class="stat-value" id="sReviews">—</div>
+            <div class="stat-note">حالة المراجعة أو تجاوز موعدها</div>
+          </div>
+        </div>
+        <div class="stat tone-green">
+          <span class="stat-icon" data-icon="percent" data-size="22"></span>
+          <div class="stat-body">
+            <div class="stat-label">نسبة الامتثال العامة</div>
+            <div class="stat-value" id="sPercent">—</div>
+            <div class="bar-track"><div class="bar-fill" id="sPercentBar"></div></div>
+          </div>
+        </div>
+        <div class="stat tone-red">
+          <span class="stat-icon" data-icon="incident" data-size="22"></span>
+          <div class="stat-body">
+            <div class="stat-label">سجلات غير ملتزمة</div>
+            <div class="stat-value" id="sNonCompliant">—</div>
+          </div>
+        </div>
+        <div class="stat tone-red">
+          <span class="stat-icon" data-icon="shield" data-size="22"></span>
+          <div class="stat-body">
+            <div class="stat-label">حوادث أمنية مفتوحة</div>
+            <div class="stat-value" id="sIncidents">—</div>
+          </div>
+        </div>
+        <div class="stat tone-amber">
+          <span class="stat-icon" data-icon="bell" data-size="22"></span>
+          <div class="stat-body">
+            <div class="stat-label">إقرارات معلقة</div>
+            <div class="stat-value" id="sPendingAck">—</div>
+            <div class="stat-note">سياسات لم يقر بها الموظفون بعد</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- الرسوم البيانية: الامتثال حسب القسم وحالة السياسات -->
+      <section class="dash-grid section-gap">
+        <div class="panel">
+          <div class="panel-head">
+            <span class="panel-icon" data-icon="compliance" data-size="20"></span>
+            <div>
+              <h2>الامتثال حسب القسم</h2>
+              <p>نسبة السجلات الملتزمة من إجمالي السياسات المسندة</p>
+            </div>
+          </div>
+          <div class="panel-body" id="deptChart"></div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-head">
+            <span class="panel-icon" data-icon="policy" data-size="20"></span>
+            <h2>توزيع السياسات حسب الحالة</h2>
+          </div>
+          <div class="panel-body donut-wrap">
+            <div class="donut" id="policyDonut">
+              <div class="donut-hole">
+                <strong id="donutTotal">0</strong>
+                <span>سياسة</span>
+              </div>
+            </div>
+            <ul class="legend" id="policyLegend"></ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- الحوادث المفتوحة والأعمال المكتملة -->
+      <section class="dash-grid even section-gap">
+        <div class="panel">
+          <div class="panel-head">
+            <span class="panel-icon" data-icon="incident" data-size="20"></span>
+            <h2>الحوادث المفتوحة حسب الخطورة</h2>
+            <a href="incidents.html" class="btn btn-ghost btn-sm">عرض الحوادث</a>
+          </div>
+          <div class="panel-body" id="severityChart"></div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-head">
+            <span class="panel-icon" data-icon="check" data-size="20"></span>
+            <h2>أعمال مكتملة مؤخراً</h2>
+          </div>
+          <ul class="feed" id="completedList"></ul>
+        </div>
+      </section>
+
+      <!-- أحدث النشاطات -->
+      <section class="panel section-gap">
+        <div class="panel-head">
+          <span class="panel-icon" data-icon="activity" data-size="20"></span>
+          <h2>أحدث النشاطات</h2>
+          <a href="audit-log.html" class="btn btn-ghost btn-sm" id="auditLink">
+            سجل النشاطات الكامل
+          </a>
+        </div>
+        <ul class="feed" id="recentList"></ul>
+      </section>
+    </main>
+  </div>
+
+  <script src="assets/js/common.js"></script>
+  <script src="assets/js/dashboard.js"></script>
+</body>
+</html>

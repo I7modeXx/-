@@ -1,0 +1,111 @@
+/* =====================================================
+   صفحة التقارير
+   ===================================================== */
+
+/* نموذج عوامل التصفية */
+.filters {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr)) auto;
+  gap: 14px;
+  align-items: end;
+  padding: 16px 20px;
+}
+
+.filters .field {
+  margin: 0;
+}
+
+.filter-actions {
+  display: flex;
+  gap: 8px;
+}
+
+/* رأس التقرير يظهر عند الطباعة فقط */
+.print-head {
+  display: none;
+}
+
+/* شريط أعداد الحوادث حسب الخطورة */
+.severity-strip {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  border-bottom: 1px solid var(--border);
+}
+
+.severity-strip div {
+  padding: 12px 20px;
+  border-left: 1px solid var(--border);
+  font-size: 13px;
+  color: var(--text-muted);
+}
+
+.severity-strip div:last-child {
+  border-left: 0;
+}
+
+.severity-strip b {
+  display: block;
+  font-size: 20px;
+  color: var(--text);
+}
+
+@media (max-width: 1100px) {
+  .filters {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .filter-actions {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 600px) {
+  .filters {
+    grid-template-columns: 1fr;
+  }
+
+  .filter-actions {
+    flex-wrap: wrap;
+  }
+
+  .severity-strip {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+/* ---------- الطباعة ---------- */
+@media print {
+  .print-head {
+    display: block;
+    margin-bottom: 12px;
+    border-bottom: 2px solid #1f4d3a;
+    padding-bottom: 8px;
+  }
+
+  .print-head h2 {
+    font-size: 18px;
+  }
+
+  .print-head p {
+    font-size: 12px;
+    color: #555555;
+  }
+
+  .export-btn {
+    display: none !important;
+  }
+
+  .page-content {
+    padding: 0;
+  }
+
+  .data-table th,
+  .data-table td {
+    padding: 6px 8px;
+    font-size: 12px;
+  }
+
+  .stat-grid {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}

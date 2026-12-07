@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>السياسات الأمنية | حصين</title>
+  <link rel="stylesheet" href="assets/css/base.css">
+  <link rel="stylesheet" href="assets/css/policies.css">
+</head>
+<body data-page="policies" data-perm="policies.view">
+
+  <!-- شريط التنقل العائم بالأيقونات (يُبنى حسب صلاحيات المستخدم) -->
+  <nav class="dock" id="dock" aria-label="التنقل الرئيسي"></nav>
+
+  <div class="app-main">
+    <!-- الشريط العلوي -->
+    <header class="topbar">
+      <!-- شعار النظام -->
+      <a class="brand-mini" id="brandLink" href="dashboard.html" aria-label="الصفحة الرئيسية"></a>
+      <div class="topbar-title">
+        <h1>السياسات الأمنية</h1>
+        <p>إنشاء السياسات ومراجعتها وإسنادها للموظفين والأقسام</p>
+      </div>
+      <div class="topbar-user" id="topbarUser"></div>
+    </header>
+
+    <main class="page-content">
+
+      <!-- ملخص سريع لحالات السياسات -->
+      <section class="status-tabs" id="statusTabs">
+        <button type="button" class="status-tab active" data-status="">
+          الكل <b id="countAll">0</b>
+        </button>
+        <button type="button" class="status-tab" data-status="active">
+          فعالة <b id="countActive">0</b>
+        </button>
+        <button type="button" class="status-tab" data-status="review">
+          قيد المراجعة <b id="countReview">0</b>
+        </button>
+        <button type="button" class="status-tab" data-status="draft">
+          مسودة <b id="countDraft">0</b>
+        </button>
+        <button type="button" class="status-tab" data-status="archived">
+          مؤرشفة <b id="countArchived">0</b>
+        </button>
+      </section>
+
+      <!-- جدول السياسات الأمنية -->
+      <section class="panel">
+        <!-- عنوان القسم -->
+        <div class="panel-head">
+          <span class="panel-icon" data-icon="policy" data-size="20"></span>
+          <div>
+            <h2>جميع السياسات</h2>
+            <p>ابحث أو صفِّ حسب الحالة والتصنيف</p>
+          </div>
+        </div>
+        <div class="toolbar">
+          <input type="search" class="search" id="searchInput"
+                 placeholder="ابحث بعنوان السياسة أو القسم...">
+          <select id="categoryFilter" aria-label="تصفية حسب التصنيف"></select>
+          <span class="spacer"></span>
+          <button type="button" class="btn btn-primary hidden" id="addBtn"
+                  data-icon="plus">إضافة سياسة</button>
+        </div>
+
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>السياسة</th>
+                <th>القسم المسؤول</th>
+                <th>الحالة</th>
+                <th>الإصدار</th>
+                <th>موعد المراجعة</th>
+                <th>الامتثال</th>
+                <th>الإجراءات</th>
+              </tr>
+            </thead>
+            <tbody id="policyRows">
+              <tr><td colspan="7" class="loading">جارٍ تحميل السياسات...</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- نافذة إضافة / تعديل سياسة -->
+  <dialog class="modal wide" id="policyModal">
+    <form id="policyForm" novalidate>
+      <div class="modal-head">
+        <h3 id="policyModalTitle">إضافة سياسة جديدة</h3>
+        <button type="button" class="icon-btn" data-close data-icon="close"
+                aria-label="إغلاق"></button>
+      </div>
+      <div class="modal-body">
+        <div class="form-error hidden"></div>
+        <div class="form-grid">
+          <div class="field full">
+            <label for="pTitle">عنوان السياسة</label>
+            <input type="text" id="pTitle" maxlength="150">
+          </div>
+          <div class="field">
+            <label for="pCategory">التصنيف</label>
+            <select id="pCategory"></select>
+          </div>
+          <div class="field">
+            <label for="pDepartment">القسم المسؤول</label>
+            <select id="pDepartment"></select>
+          </div>
+          <div class="field">
+            <label for="pStatus">الحالة</label>
+            <select id="pStatus"></select>
+          </div>
+          <div class="field">
+            <label for="pReview">تاريخ المراجعة القادمة</label>
+            <input type="date" id="pReview">
+          </div>
+          <div class="field full">
+            <label for="pDescription">نص السياسة</label>
+            <textarea id="pDescription" rows="6" maxlength="4000"></textarea>
+          </div>
+          <div class="field full hidden" id="noteField">
+            <label for="pNote">ملاحظة التعديل</label>
+            <input type="text" id="pNote" maxlength="300"
+                   placeholder="مثال: تحديث متطلبات طول كلمة المرور">
+            <div class="hint">يُحفظ التعديل كإصدار جديد من السياسة</div>
+          </div>
+        </div>
+      </div>
+      <div class="modal-foot">
+        <button type="submit" class="btn btn-primary" id="policySave">حفظ</button>
+        <button type="button" class="btn btn-secondary" data-close>إلغاء</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- نافذة تفاصيل السياسة -->
+  <dialog class="modal wide" id="viewModal">
+    <div class="modal-head">
+      <h3 id="viewTitle">تفاصيل السياسة</h3>
+      <button type="button" class="icon-btn" data-close data-icon="close"
+              aria-label="إغلاق"></button>
+    </div>
+    <div class="modal-body" id="viewBody"></div>
+    <div class="modal-foot">
+      <button type="button" class="btn btn-primary hidden" id="viewAssign"
+              data-icon="link">إسناد السياسة</button>
+      <button type="button" class="btn btn-secondary hidden" id="viewEdit"
+              data-icon="edit">تعديل</button>
+      <button type="button" class="btn btn-secondary" data-close>إغلاق</button>
+    </div>
+  </dialog>
+
+  <!-- نافذة إسناد السياسة -->
+  <dialog class="modal" id="assignModal">
+    <form id="assignForm" novalidate>
+      <div class="modal-head">
+        <h3>إسناد السياسة</h3>
+        <button type="button" class="icon-btn" data-close data-icon="close"
+                aria-label="إغلاق"></button>
+      </div>
+      <div class="modal-body">
+        <div class="form-error hidden"></div>
+        <p class="muted assign-policy" id="assignPolicyName"></p>
+
+        <div class="field">
+          <label>نوع الإسناد</label>
+          <div class="radio-row">
+            <label><input type="radio" name="target" value="department" checked>
+              قسم كامل</label>
+            <label><input type="radio" name="target" value="user">
+              موظفون محددون</label>
+          </div>
+        </div>
+
+        <div class="field" id="deptField">
+          <label for="assignDept">القسم</label>
+          <select id="assignDept"></select>
+          <div class="hint">سيتم إنشاء سجل امتثال لكل موظف نشط في القسم</div>
+        </div>
+
+        <div class="field hidden" id="usersField">
+          <label>الموظفون</label>
+          <div class="check-list" id="assignUsers"></div>
+        </div>
+      </div>
+      <div class="modal-foot">
+        <button type="submit" class="btn btn-primary" id="assignSave">إسناد</button>
+        <button type="button" class="btn btn-secondary" data-close>إلغاء</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script src="assets/js/common.js"></script>
+  <script src="assets/js/policies.js"></script>
+</body>
+</html>

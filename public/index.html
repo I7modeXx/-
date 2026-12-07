@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>تسجيل الدخول | حصين</title>
+  <link rel="stylesheet" href="assets/css/base.css">
+  <link rel="stylesheet" href="assets/css/login.css">
+</head>
+<body class="login-page">
+
+  <!-- قسم التعريف بالنظام -->
+  <section class="login-brand">
+    <div class="login-brand-inner">
+      <div class="login-logo">
+        <svg width="30" height="30" viewBox="0 0 24 24" fill="none"
+             stroke="currentColor" stroke-width="1.8"
+             stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 3l7 3v5c0 4.5-3 8.3-7 10-4-1.7-7-5.5-7-10V6l7-3z"/>
+          <path d="M9 12l2 2 4-4"/>
+        </svg>
+      </div>
+      <h1>حصين</h1>
+      <p class="login-tagline">نظام إدارة السياسات الأمنية والامتثال</p>
+
+      <ul class="login-points">
+        <li>إدارة السياسات الأمنية وإصداراتها من مكان واحد</li>
+        <li>متابعة التزام الموظفين وإقرارهم بالسياسات</li>
+        <li>تسجيل الحوادث الأمنية ومتابعة معالجتها</li>
+        <li>تقارير جاهزة للطباعة والتصدير</li>
+      </ul>
+    </div>
+    <p class="login-copy">الدخول متاح للحسابات المعتمدة من مدير النظام فقط</p>
+  </section>
+
+  <!-- نموذج تسجيل الدخول -->
+  <main class="login-main">
+    <form class="login-card" id="loginForm" novalidate>
+      <h2>تسجيل الدخول</h2>
+      <p class="muted">أدخل بيانات حسابك للمتابعة</p>
+
+      <div class="form-error hidden" id="loginError"></div>
+
+      <div class="field">
+        <label for="username">اسم المستخدم أو البريد الإلكتروني</label>
+        <input type="text" id="username" autocomplete="username"
+               placeholder="مثال: admin">
+        <div class="field-msg" id="usernameMsg"></div>
+      </div>
+
+      <div class="field">
+        <label for="password">كلمة المرور</label>
+        <div class="password-box">
+          <input type="password" id="password" autocomplete="current-password">
+          <button type="button" class="toggle-pass" id="togglePass">إظهار</button>
+        </div>
+        <div class="field-msg" id="passwordMsg"></div>
+      </div>
+
+      <button type="submit" class="btn btn-primary btn-block" id="loginBtn">
+        دخول
+      </button>
+
+      <!-- رابط الإعداد الأولي يظهر فقط قبل إنشاء حساب المدير -->
+      <div class="setup-note hidden" id="setupNote">
+        النظام لم يُهيأ بعد.
+        <a href="setup.html">ابدأ الإعداد الأولي</a>
+      </div>
+    </form>
+  </main>
+
+  <script src="assets/js/common.js"></script>
+  <script src="assets/js/login.js"></script>
+</body>
+</html>

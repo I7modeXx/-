@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>الامتثال | حصين</title>
+  <link rel="stylesheet" href="assets/css/base.css">
+  <link rel="stylesheet" href="assets/css/compliance.css">
+</head>
+<body data-page="compliance">
+
+  <!-- شريط التنقل العائم بالأيقونات (يُبنى حسب صلاحيات المستخدم) -->
+  <nav class="dock" id="dock" aria-label="التنقل الرئيسي"></nav>
+
+  <div class="app-main">
+    <!-- الشريط العلوي -->
+    <header class="topbar">
+      <!-- شعار النظام -->
+      <a class="brand-mini" id="brandLink" href="dashboard.html" aria-label="الصفحة الرئيسية"></a>
+      <div class="topbar-title">
+        <h1>إدارة الامتثال</h1>
+        <p>متابعة التزام الموظفين بالسياسات الأمنية وإقرارهم بها</p>
+      </div>
+      <div class="topbar-user" id="topbarUser"></div>
+    </header>
+
+    <main class="page-content">
+
+      <!-- سياساتي: السياسات المسندة للمستخدم الحالي -->
+      <section class="panel">
+        <div class="panel-head">
+          <span class="panel-icon" data-icon="policy" data-size="20"></span>
+          <div>
+            <h2>السياسات المسندة إليّ</h2>
+            <p>اقرأ كل سياسة ثم أكّد الإقرار بالاطلاع عليها</p>
+          </div>
+          <span class="badge badge-amber hidden" id="myPendingBadge"></span>
+        </div>
+        <div class="my-list" id="myList">
+          <p class="loading">جارٍ التحميل...</p>
+        </div>
+      </section>
+
+      <!-- متابعة امتثال المنظمة (لأصحاب صلاحية عرض الامتثال) -->
+      <div class="hidden" id="orgSection">
+
+        <!-- إحصائيات الامتثال -->
+        <section class="stat-grid section-gap">
+          <div class="stat tone-green">
+            <span class="stat-icon" data-icon="check" data-size="22"></span>
+            <div class="stat-body">
+              <div class="stat-label">موظفون ملتزمون بالكامل</div>
+              <div class="stat-value" id="sCompliant">—</div>
+            </div>
+          </div>
+          <div class="stat tone-red">
+            <span class="stat-icon" data-icon="incident" data-size="22"></span>
+            <div class="stat-body">
+              <div class="stat-label">موظفون لديهم مخالفات</div>
+              <div class="stat-value" id="sNonCompliant">—</div>
+            </div>
+          </div>
+          <div class="stat tone-amber">
+            <span class="stat-icon" data-icon="audit" data-size="22"></span>
+            <div class="stat-body">
+              <div class="stat-label">إقرارات معلقة</div>
+              <div class="stat-value" id="sPending">—</div>
+            </div>
+          </div>
+          <div class="stat tone-green">
+            <span class="stat-icon" data-icon="percent" data-size="22"></span>
+            <div class="stat-body">
+              <div class="stat-label">نسبة الامتثال</div>
+              <div class="stat-value" id="sPercent">—</div>
+              <div class="stat-note" id="sPercentNote"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- حالة الامتثال لكل سياسة -->
+        <section class="panel section-gap">
+          <div class="panel-head">
+            <span class="panel-icon" data-icon="reports" data-size="20"></span>
+            <h2>حالة الامتثال حسب السياسة</h2>
+          </div>
+          <div class="panel-body policy-bars" id="policyBars"></div>
+        </section>
+
+        <!-- جدول سجلات الامتثال -->
+        <section class="panel section-gap">
+          <div class="panel-head">
+            <span class="panel-icon" data-icon="compliance" data-size="20"></span>
+            <h2>سجلات الامتثال</h2>
+          </div>
+          <div class="toolbar">
+            <input type="search" class="search" id="searchInput"
+                   placeholder="ابحث باسم الموظف أو القسم...">
+            <div id="statusFilter" aria-label="تصفية حسب الحالة"></div>
+            <select id="policyFilter" aria-label="تصفية حسب السياسة"></select>
+            <div id="ackFilter" aria-label="تصفية حسب الإقرار"></div>
+          </div>
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>الموظف</th>
+                  <th>السياسة</th>
+                  <th>الحالة</th>
+                  <th>الإقرار</th>
+                  <th>آخر مراجعة</th>
+                  <th>ملاحظات</th>
+                  <th>الإجراءات</th>
+                </tr>
+              </thead>
+              <tbody id="recordRows"></tbody>
+            </table>
+          </div>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <!-- نافذة تحديث حالة الامتثال -->
+  <dialog class="modal" id="updateModal">
+    <form id="updateForm" novalidate>
+      <div class="modal-head">
+        <h3>تحديث حالة الامتثال</h3>
+        <button type="button" class="icon-btn" data-close data-icon="close"
+                aria-label="إغلاق"></button>
+      </div>
+      <div class="modal-body">
+        <div class="form-error hidden"></div>
+        <dl class="detail-list">
+          <dt>الموظف</dt><dd id="uEmployee"></dd>
+          <dt>السياسة</dt><dd id="uPolicy"></dd>
+          <dt>الإقرار</dt><dd id="uAck"></dd>
+        </dl>
+        <div class="field">
+          <label for="uStatus">حالة الامتثال</label>
+          <select id="uStatus"></select>
+        </div>
+        <div class="field">
+          <label for="uNotes">ملاحظات المراجعة</label>
+          <textarea id="uNotes" rows="3" maxlength="500"
+                    placeholder="مثال: لم يتم تفعيل المصادقة الثنائية على البريد"></textarea>
+        </div>
+      </div>
+      <div class="modal-foot">
+        <button type="submit" class="btn btn-primary" id="updateSave">حفظ التحديث</button>
+        <button type="button" class="btn btn-secondary" data-close>إلغاء</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script src="assets/js/common.js"></script>
+  <script src="assets/js/compliance.js"></script>
+</body>
+</html>

@@ -1,0 +1,265 @@
+/* =====================================================
+   لوحة التحكم
+   ===================================================== */
+
+.stat .bar-track {
+  margin-top: 8px;
+}
+
+/* ---------- الاختصارات السريعة ---------- */
+.quick-title {
+  font-size: 16px;
+  margin-bottom: 12px;
+}
+
+.quick-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 14px;
+}
+
+/* بطاقة اختصار: أيقونة كبيرة وعنوان ووصف قصير */
+.quick-card {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 16px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow);
+  color: var(--text);
+  transition: transform 0.15s ease, border-color 0.15s ease;
+}
+
+.quick-card:hover {
+  text-decoration: none;
+  border-color: var(--primary);
+  transform: translateY(-2px);
+}
+
+.quick-icon {
+  width: 48px;
+  height: 48px;
+  border-radius: 14px;
+  background: var(--primary-soft);
+  color: var(--primary);
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+
+.quick-card.urgent .quick-icon {
+  background: var(--danger-soft);
+  color: var(--danger);
+}
+
+.quick-card strong {
+  display: block;
+  font-size: 15px;
+}
+
+.quick-card div span {
+  display: block;
+  font-size: 12.5px;
+  color: var(--text-muted);
+}
+
+/* شبكة الرسوم البيانية */
+.dash-grid {
+  display: grid;
+  grid-template-columns: 1.6fr 1fr;
+  gap: 20px;
+}
+
+.dash-grid.even {
+  grid-template-columns: 1fr 1fr;
+}
+
+/* ---------- الرسم الأفقي (أشرطة) ---------- */
+.hbar {
+  display: grid;
+  grid-template-columns: 130px 1fr 52px;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 14px;
+  font-size: 14px;
+}
+
+.hbar:last-child {
+  margin-bottom: 0;
+}
+
+.hbar .bar-track {
+  height: 12px;
+}
+
+.hbar-value {
+  text-align: left;
+  font-weight: 600;
+  font-size: 13px;
+}
+
+.hbar-sub {
+  display: block;
+  font-size: 12px;
+  color: var(--text-muted);
+}
+
+/* ---------- الرسم الدائري ---------- */
+.donut-wrap {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+}
+
+.donut {
+  width: 150px;
+  height: 150px;
+  border-radius: 50%;
+  background: #ebe8e1;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+
+.donut-hole {
+  width: 96px;
+  height: 96px;
+  border-radius: 50%;
+  background: var(--surface);
+  display: grid;
+  place-content: center;
+  text-align: center;
+}
+
+.donut-hole strong {
+  font-size: 24px;
+  line-height: 1.1;
+}
+
+.donut-hole span {
+  font-size: 12px;
+  color: var(--text-muted);
+}
+
+.legend {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  flex: 1;
+}
+
+.legend li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 0;
+  font-size: 14px;
+  border-bottom: 1px solid var(--border);
+}
+
+.legend li:last-child {
+  border-bottom: 0;
+}
+
+.legend b {
+  margin-right: auto;
+}
+
+.swatch {
+  width: 12px;
+  height: 12px;
+  border-radius: 3px;
+}
+
+/* ---------- قوائم النشاطات ---------- */
+.feed {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.feed li {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 12px 20px;
+  border-bottom: 1px solid var(--border);
+  font-size: 14px;
+}
+
+.feed li:last-child {
+  border-bottom: 0;
+}
+
+.feed-dot {
+  width: 36px;
+  height: 36px;
+  border-radius: 11px;
+  background: var(--sage-soft);
+  color: var(--primary);
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+
+.feed-text {
+  flex: 1;
+}
+
+.feed-time {
+  font-size: 12.5px;
+  color: var(--text-muted);
+  white-space: nowrap;
+}
+
+/* ---------- الشاشات الصغيرة ---------- */
+@media (max-width: 1100px) {
+  .dash-grid,
+  .dash-grid.even {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 600px) {
+  /* الاختصارات بعمودين على الجوال: أيقونة فوق العنوان */
+  .quick-grid {
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+
+  .quick-card {
+    flex-direction: column;
+    text-align: center;
+    gap: 8px;
+    padding: 14px 8px;
+  }
+
+  .quick-card div span {
+    display: none;
+  }
+
+  .quick-card strong {
+    font-size: 14px;
+  }
+
+  .donut-wrap {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .donut {
+    margin: 0 auto;
+  }
+
+  .hbar {
+    grid-template-columns: 96px 1fr 44px;
+    gap: 8px;
+  }
+
+  .feed li {
+    padding: 12px 16px;
+    flex-wrap: wrap;
+  }
+}

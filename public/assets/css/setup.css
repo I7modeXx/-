@@ -1,0 +1,85 @@
+/* =====================================================
+   صفحة الإعداد الأولي
+   ===================================================== */
+
+.setup-wrap {
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 40px 16px;
+}
+
+/* رأس الصفحة */
+.setup-head {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 22px;
+}
+
+.setup-logo {
+  width: 48px;
+  height: 48px;
+  border-radius: 8px;
+  background: var(--primary);
+  color: #ffffff;
+  display: grid;
+  place-items: center;
+}
+
+.setup-head h1 {
+  font-size: 22px;
+}
+
+.setup-title {
+  font-size: 17px;
+  margin-bottom: 6px;
+}
+
+.setup-link {
+  margin-top: 16px;
+}
+
+/* خطوات الإعداد */
+.setup-steps {
+  background: var(--sage-soft);
+  border-radius: var(--radius);
+  padding: 14px 18px;
+  margin-bottom: 18px;
+  font-size: 14px;
+}
+
+.setup-steps ol {
+  margin: 6px 0 0;
+  padding-right: 20px;
+}
+
+/* تنبيه حفظ البيانات */
+.setup-warning {
+  background: var(--warning-soft);
+  color: var(--warning);
+  padding: 10px 20px;
+  font-size: 13.5px;
+}
+
+/* كلمة المرور بخط واضح */
+.cred {
+  font-family: Consolas, "Courier New", monospace;
+  direction: ltr;
+  display: inline-block;
+  background: var(--surface-alt);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  padding: 2px 8px;
+  font-size: 14px;
+}
+
+.row-pending td {
+  color: var(--text-muted);
+}
+
+@media print {
+  .modal-foot,
+  .setup-warning {
+    display: none;
+  }
+}

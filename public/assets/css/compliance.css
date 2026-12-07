@@ -1,0 +1,148 @@
+/* =====================================================
+   صفحة الامتثال
+   ===================================================== */
+
+/* ---------- قائمة سياساتي ---------- */
+.my-item {
+  padding: 16px 20px;
+  border-bottom: 1px solid var(--border);
+}
+
+/* سياسة بانتظار الإقرار: خلفية هادئة لتلفت الانتباه */
+.my-item.pending {
+  background: #fdfbf5;
+}
+
+.my-item:last-child {
+  border-bottom: 0;
+}
+
+.my-item-head {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.my-item-head h3 {
+  font-size: 15px;
+}
+
+.my-item-meta {
+  font-size: 12.5px;
+  color: var(--text-muted);
+  margin-top: 2px;
+}
+
+.my-item-actions {
+  margin-right: auto;
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+
+.ack-done {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  color: var(--primary);
+  font-weight: 600;
+}
+
+/* نص السياسة المطوي */
+.my-text {
+  margin-top: 12px;
+  background: var(--surface-alt);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 12px 14px;
+  font-size: 14px;
+  line-height: 1.9;
+}
+
+.my-note {
+  margin-top: 8px;
+  font-size: 13px;
+  color: var(--danger);
+}
+
+/* ---------- أشرطة الامتثال لكل سياسة ---------- */
+.policy-bar {
+  display: grid;
+  grid-template-columns: minmax(160px, 260px) 1fr 140px;
+  align-items: center;
+  gap: 14px;
+  padding: 8px 0;
+  border-bottom: 1px solid var(--border);
+  font-size: 14px;
+}
+
+.policy-bar:last-child {
+  border-bottom: 0;
+}
+
+/* شريط مقسم بثلاثة ألوان للحالات */
+.stack {
+  display: flex;
+  height: 12px;
+  border-radius: 4px;
+  overflow: hidden;
+  background: #ebe8e1;
+}
+
+.stack span {
+  height: 100%;
+}
+
+/* ألوان الحالات (للشريط ومفتاح الرسم) */
+.s-ok {
+  background: var(--primary);
+}
+
+.s-review {
+  background: #c7aa5a;
+}
+
+.s-bad {
+  background: var(--danger);
+}
+
+.policy-bar-nums {
+  font-size: 12.5px;
+  color: var(--text-muted);
+}
+
+.legend-row {
+  display: flex;
+  gap: 16px;
+  font-size: 12.5px;
+  color: var(--text-muted);
+  margin-bottom: 10px;
+}
+
+.legend-row i {
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  border-radius: 2px;
+  margin-left: 5px;
+}
+
+.notes-cell {
+  max-width: 220px;
+  font-size: 13px;
+  color: var(--text-muted);
+}
+
+@media (max-width: 700px) {
+  .policy-bar {
+    grid-template-columns: 1fr;
+    gap: 6px;
+  }
+
+  .my-item-actions {
+    margin-right: 0;
+    width: 100%;
+  }
+}
